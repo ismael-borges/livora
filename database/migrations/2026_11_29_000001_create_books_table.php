@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,9 +16,7 @@ return new class extends Migration
             $table->string('publisher', 40);
             $table->unsignedInteger('edition');
             $table->string('publication_year', 4);
-            // Campo adicional exigido no enunciado (preço em R$).
             $table->decimal('price', 10, 2)->default(0);
-
             $table->index('title');
         });
     }

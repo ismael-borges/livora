@@ -1,14 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-/**
- * View que alimenta o relatório "Livros por autor".
- * Une as 3 tabelas principais (books, authors, subjects) e suas tabelas de ligação.
- * Um livro com N autores aparece N vezes (uma por autor) e um livro com N assuntos
- * gera N linhas por autor; o agrupamento por autor é feito na geração do relatório.
- */
 return new class extends Migration
 {
     public function up(): void

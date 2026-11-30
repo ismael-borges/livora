@@ -27,7 +27,6 @@ services:
         ports:
             - '${APP_PORT:-80}:80'
 
-    # Worker da fila (QUEUE_CONNECTION=database). Responsável por gerar os relatórios em background.
     queue:
         <<: *app
         command: php artisan queue:work --tries=1 --sleep=1
