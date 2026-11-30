@@ -24,12 +24,16 @@
                     <td>{{ $item->name }}</td>
                     <td>{{ $item->booksCount }}</td>
                     <td class="actions">
-                        <a href="{{ route('authors.edit', $item->id) }}" class="btn btn-small">Editar</a>
+                        <a href="{{ route('authors.edit', $item->id) }}" class="btn btn-small" title="Editar">
+                            @include('icons.pencil')
+                        </a>
                         <form method="POST" action="{{ route('authors.destroy', $item->id) }}" class="inline"
                               onsubmit="return confirm('Excluir este registro?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-small btn-danger">Excluir</button>
+                            <button type="submit" class="btn btn-small btn-danger" title="Excluir">
+                                @include('icons.trash')
+                            </button>
                         </form>
                     </td>
                 </tr>

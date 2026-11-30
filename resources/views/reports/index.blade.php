@@ -11,7 +11,7 @@
         </form>
     </div>
 
-    <p class="muted">O relatório é gerado em segundo plano (fila). Após clicar em gerar, acompanhe o progresso e abra o arquivo quando concluir.</p>
+    <p class="muted">O relatório é gerado em segundo plano. Após clicar em gerar, acompanhe o progresso e abra o arquivo quando concluir.</p>
 
     <table class="table">
         <thead>
@@ -32,9 +32,13 @@
                     <td>{{ $report->progress }}%</td>
                     <td class="actions">
                         @if ($report->filePath)
-                            <a href="{{ asset($report->filePath) }}" target="_blank" class="btn btn-small">Abrir</a>
+                            <a href="{{ asset($report->filePath) }}" target="_blank" class="btn btn-small">
+                                @include('icons.document')
+                            </a>
                         @elseif (! $report->isFinished())
-                            <a href="{{ route('reports.show', $report->id) }}" class="btn btn-small">Acompanhar</a>
+                            <a href="{{ route('reports.show', $report->id) }}" class="btn btn-small">
+                                @include('icons.queue-list')
+                            </a>
                         @else
                             -
                         @endif

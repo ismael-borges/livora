@@ -34,13 +34,21 @@
                     <td>{{ implode(', ', $book->authors) }}</td>
                     <td>{{ implode(', ', $book->subjects) }}</td>
                     <td class="actions">
-                        <a href="{{ route('books.show', $book->id) }}" class="btn btn-small">Ver</a>
-                        <a href="{{ route('books.edit', $book->id) }}" class="btn btn-small">Editar</a>
+                        <a href="{{ route('books.show', $book->id) }}" class="btn btn-small btn-icon"
+                            title="Visualizar" aria-label="Visualizar {{ $book->title }}">
+                            @include('icons.eye-fill')
+                        </a>
+                        <a href="{{ route('books.edit', $book->id) }}" class="btn btn-small btn-icon"
+                            title="Editar" aria-label="Editar {{ $book->title }}">
+                            @include('icons.pencil')
+                        </a>
                         <form method="POST" action="{{ route('books.destroy', $book->id) }}" class="inline"
                               onsubmit="return confirm('Excluir este livro?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-small btn-danger">Excluir</button>
+                            <button type="submit" class="btn btn-small btn-danger btn-icon" title="Excluir" aria-label="Excluir {{ $book->title }}">
+                                @include('icons.trash')
+                            </button>
                         </form>
                     </td>
                 </tr>

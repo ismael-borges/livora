@@ -11,7 +11,7 @@ Pré-requisitos: Docker rodando e acessível no WSL.
 ```bash
 cd livora
 
-# 1) Instala as dependências (usa um container só para isso, não precisa de PHP/Composer no WSL)
+# 1) Instala as dependências
 docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html \
     laravelsail/php84-composer:latest composer install --ignore-platform-reqs
 
