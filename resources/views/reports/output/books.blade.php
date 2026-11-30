@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <title>Relatório de livros por autor</title>
     <style>
-        body { font-family: Arial, Helvetica, sans-serif; color: #222; margin: 32px; font-size: 14px; }
-        h1 { font-size: 22px; margin: 0 0 4px; }
+        @page { margin: 28px 32px; }
+        body { font-family: 'DejaVu Sans', sans-serif; color: #222; font-size: 11px; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
         .meta { color: #666; margin-bottom: 24px; }
         .author { margin-bottom: 28px; page-break-inside: avoid; }
         .author h2 { font-size: 16px; background: #e8eef7; padding: 8px 10px; margin: 0; border-left: 4px solid #2b5797; }

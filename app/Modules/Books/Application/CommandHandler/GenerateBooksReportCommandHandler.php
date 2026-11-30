@@ -44,7 +44,7 @@ final class GenerateBooksReportCommandHandler
             $this->pause();
         }
 
-        $path = $this->fileWriter->write("books-report-{$report->id}.html", [
+        $path = $this->fileWriter->write("books-report-{$report->id}.pdf", [
             'authors' => array_values($authors),
             'totalBooks' => count(array_unique(array_column($rows, 'book_id'))),
             'generatedAt' => now()->format('d/m/Y H:i:s'),

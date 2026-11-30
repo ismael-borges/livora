@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Modules\Books\Application\CommandHandler\GenerateBooksReportCommandHandler;
+use App\Modules\Books\Application\Repositories\BooksReportViewRepositoryInterface;
 use App\Modules\Books\Domain\ReportModel;
 use App\Modules\Books\Infra\Jobs\GenerateBooksReportJob;
 use Database\Seeders\DatabaseSeeder;
@@ -48,11 +49,8 @@ class ReportTest extends TestCase
             $this->assertSame(ReportModel::STATUS_COMPLETED, $report->status);
             $this->assertSame(100, $report->progress);
             $this->assertFileExists($path);
-
-            $html = File::get($path);
-            $this->assertStringContainsString('Robert C. Martin', $html);
-            $this->assertSame(4, substr_count($html, '<td>Design Patterns</td>'));
-            $this->assertStringContainsString('R$ 89,90', $html);
+            $this->assertStringEndsWith('.pdf', $path);
+            $this->assertStringStartsWith('%PDF', File::get($path));
         } finally {
             File::delete($path);
         }
@@ -92,5 +90,16 @@ class ReportTest extends TestCase
 
         $this->get(route('reports.index'))->assertOk()->assertSee('Gerar novo relatório');
         $this->get(route('reports.show', $report->id))->assertOk()->assertSee('Relatório #'.$report->id);
+    }
+
+    public function test_report_view_groups_books_by_author(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $rows = app(BooksReportViewRepositoryInterface::class)->fetchRows();
+        $this->assertNotEmpty($rows);
+        
+        $count = count(array_filter($rows, fn ($r) => $r['book_title'] === 'Design Patterns' && $r['subject'] === 'Design Patterns'));
+        $this->assertSame(4, $count);
     }
 }
