@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #222;
+    background: #f4f6f9;
+}
+
+a { color: #2b5797; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+.topbar { background: #2b5797; color: #fff; }
+.topbar .container { display: flex; align-items: center; gap: 32px; height: 52px; }
+.topbar .brand { color: #fff; font-weight: bold; font-size: 18px; text-decoration: none; }
+.topbar nav { display: flex; gap: 4px; }
+.topbar nav a { color: #dbe6f5; text-decoration: none; padding: 8px 12px; border-radius: 4px; }
+.topbar nav a:hover, .topbar nav a.active { background: rgba(255, 255, 255, .18); color: #fff; }
+
+main { padding-top: 24px; padding-bottom: 48px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; margin-top: 10px; }
+.page-header h1 { margin: 0; }
+.muted { color: #666; }
+
+.alert { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; border: 1px solid; }
+.alert-success { background: #e6f4ea; border-color: #a8d5b4; color: #1e5b2f; }
+.alert-error { background: #fdeaea; border-color: #f0b4b4; color: #8a1f1f; }
+
+.btn {
+    display: inline-block; padding: 8px 14px; border: 1px solid #b8c0cc; border-radius: 4px;
+    background: #fff; color: #222; text-decoration: none; cursor: pointer; font-size: 14px;
+}
+.btn:hover { background: #eef1f5; }
+.btn-primary { background: #2b5797; border-color: #2b5797; color: #fff; }
+.btn-primary:hover { background: #234a80; }
+.btn-danger { background: #c0392b; border-color: #c0392b; color: #fff; }
+.btn-danger:hover { background: #a93226; }
+.btn-small { padding: 4px 10px; font-size: 13px; }
+form.inline { display: inline; }
+
+.table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde2ea; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #e8ecf2; text-align: left; vertical-align: top; }
+.table th { background: #eef1f5; font-size: 13px; text-transform: uppercase; color: #445; }
+.table .num { text-align: right; white-space: nowrap; }
+.table .actions { white-space: nowrap; text-align: right; }
+.table .empty { text-align: center; color: #777; padding: 24px; }
+
+.form { background: #fff; border: 1px solid #dde2ea; border-radius: 4px; padding: 20px; max-width: 800px; }
+.field { margin-bottom: 16px; flex: 1; }
+.field label { display: block; font-weight: bold; margin-bottom: 6px; }
+.field input[type="text"], .field input[type="number"] {
+    width: 100%; padding: 8px 10px; border: 1px solid #b8c0cc; border-radius: 4px; font-size: 15px;
+}
+.field small { display: block; color: #777; margin-top: 4px; }
+.field-error { display: block; color: #c0392b; font-size: 13px; margin-top: 4px; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row .field { min-width: 200px; }
+.form-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+.checklist { border: 1px solid #b8c0cc; border-radius: 4px; padding: 8px 10px; max-height: 180px; overflow-y: auto; }
+.checklist .check { display: block; font-weight: normal; margin: 4px 0; }
+
+.details { background: #fff; border: 1px solid #dde2ea; padding: 16px; display: grid; grid-template-columns: 180px 1fr; row-gap: 10px; }
+.details dt { font-weight: bold; }
+.details dd { margin: 0; }
+
+.pagination { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 16px; }
+.pagination .disabled { color: #999; }
+
+.report-box { background: #fff; border: 1px solid #dde2ea; border-radius: 4px; padding: 20px; max-width: 700px; margin-bottom: 16px; }
+.progress { background: #e3e8ef; border-radius: 4px; overflow: hidden; height: 28px; margin: 12px 0; }
+.progress-bar {
+    height: 100%; background: #2b5797; color: #fff; text-align: center; line-height: 28px;
+    font-size: 13px; min-width: 36px; transition: width .4s ease;
+}
+.progress-bar-error { background: #c0392b; }
+
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #e3e8ef; }
+.badge-processing { background: #fff3cd; }
+.badge-completed { background: #d4edda; }
+.badge-failed { background: #f8d7da; }
+
+[hidden] { display: none !important; }
